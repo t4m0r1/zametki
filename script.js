@@ -1,4 +1,3 @@
-let noteCounter = 1;
 let currentEditingNote = null;
 let notesData = {};
 
@@ -14,28 +13,25 @@ function createNewNote() {
     newNote.setAttribute('data-note-id', noteId);
     newNote.onclick = function() { openNote(this); };
     
-    // Создаем новую заметку
     notesData[noteId] = {
-        title: `Заметка ${noteCounter}`,
+        title: 'Новая заметка',
         text: '',
         date: getCurrentDate(),
-        tag: 'Work'
+        tag: 'Все'
     };
     
     newNote.innerHTML = `
         <div class="zadachi_item_top">
-            <span>${notesData[noteId].title}</span>
-            <span>${notesData[noteId].tag}</span>
+            <span class="note-title-text">${notesData[noteId].title}</span>
+            <span class="note-tag">${notesData[noteId].tag}</span>
         </div>
+        <div class="note-preview">${getTextPreview(notesData[noteId].text)}</div>
         <div class="zadachi_item_down"> 
             <span>${notesData[noteId].date}</span>
         </div>
     `;
     
     notesContainer.appendChild(newNote);
-    noteCounter++;
-    
-    // Сохраняем в LocalStorage
     saveNotesToStorage();
 }
 
@@ -47,6 +43,7 @@ function openNote(noteElement) {
     
     document.getElementById('noteTitle').value = note.title;
     document.getElementById('noteText').value = note.text;
+    document.getElementById('noteTag').value = note.tag;
     
     document.getElementById('notesListContainer').style.display = 'none';
     document.getElementById('noteEditor').style.display = 'block';
@@ -59,40 +56,35 @@ function saveNote() {
         
         note.title = document.getElementById('noteTitle').value;
         note.text = document.getElementById('noteText').value;
+        note.tag = document.getElementById('noteTag').value;
         note.date = getCurrentDate();
         
-        // Обновляем отображение в списке
-        currentEditingNote.querySelector('.zadachi_item_top span:first-child').textContent = note.title;
+        currentEditingNote.querySelector('.note-title-text').textContent = note.title;
+        currentEditingNote.querySelector('.note-tag').textContent = note.tag;
+        currentEditingNote.querySelector('.note-preview').textContent = getTextPreview(note.text);
         currentEditingNote.querySelector('.zadachi_item_down span').textContent = note.date;
         
-        // Сохраняем в LocalStorage
         saveNotesToStorage();
-        
         closeNote();
     }
 }
 
-// Сохранение в LocalStorage
 function saveNotesToStorage() {
     localStorage.setItem('myNotes', JSON.stringify(notesData));
-    localStorage.setItem('noteCounter', noteCounter.toString());
 }
 
-// Загрузка из LocalStorage
+// ЗДЕСЬ БЫЛА ВТОРАЯ ФУНКЦИЯ loadNotes - УДАЛИ ЕЁ!
 function loadNotes() {
     const savedNotes = localStorage.getItem('myNotes');
-    const savedCounter = localStorage.getItem('noteCounter');
     
     if (savedNotes) {
         notesData = JSON.parse(savedNotes);
-        noteCounter = savedCounter ? parseInt(savedCounter) : 1;
-        
-        // Восстанавливаем заметки в интерфейсе
         renderSavedNotes();
     }
+    
+    filterNotes('Все');
 }
 
-// Отображение сохраненных заметок
 function renderSavedNotes() {
     const notesContainer = document.getElementById('notesContainer');
     notesContainer.innerHTML = '';
@@ -106,9 +98,10 @@ function renderSavedNotes() {
         
         noteElement.innerHTML = `
             <div class="zadachi_item_top">
-                <span>${note.title}</span>
-                <span>${note.tag}</span>
+                <span class="note-title-text">${note.title}</span>
+                <span class="note-tag">${note.tag}</span>
             </div>
+            <div class="note-preview">${getTextPreview(note.text)}</div>
             <div class="zadachi_item_down"> 
                 <span>${note.date}</span>
             </div>
@@ -130,20 +123,75 @@ function getCurrentDate() {
     return now.toLocaleDateString('ru-RU', options);
 }
 
-// кнопка удалить 
-
 function deleteCurrentNote() {
     if (currentEditingNote && confirm('Удалить эту заметку?')) {
         const noteId = currentEditingNote.getAttribute('data-note-id');
         
-        // Удаляем из данных
         delete notesData[noteId];
-        
-        // Удаляем из DOM
         currentEditingNote.remove();
-        
-        // Сохраняем и закрываем
         saveNotesToStorage();
         closeNote();
     }
+}
+
+function filterNotes(selectedTag) {
+    const allNotes = document.querySelectorAll('.zadachi_item');
+    
+    allNotes.forEach(note => {
+        const noteTagElement = note.querySelector('.note-tag');
+        const noteTag = noteTagElement ? noteTagElement.textContent : 'Все';
+        
+        if (selectedTag === 'Все' || noteTag === selectedTag) {
+            note.style.display = 'flex';
+        } else {
+            note.style.display = 'none';
+        }
+    });
+    
+    document.querySelectorAll('.tegs_li').forEach(li => {
+        li.classList.remove('active');
+        if (li.textContent === selectedTag) {
+            li.classList.add('active');
+        }
+    });
+}
+
+function getTextPreview(text) {
+    if (!text || text.trim() === '') {
+        return 'Текст заметки пока пуст...';
+    }
+    
+    const maxLength = 120;
+    const cleanText = text.replace(/\s+/g, ' ').trim();
+    
+    if (cleanText.length <= maxLength) {
+        return cleanText;
+    }
+    
+    return cleanText.substr(0, maxLength) + '...';
+}
+
+// ПОИСК - ДОЛЖЕН РАБОТАТЬ ПО КНОПКЕ
+function searchNotes() {
+    const searchText = document.getElementById('searchInput').value.toLowerCase().trim();
+    const allNotes = document.querySelectorAll('.zadachi_item');
+    
+    if (searchText === '') {
+        // Если поиск пустой, показываем все заметки
+        allNotes.forEach(note => {
+            note.style.display = 'flex';
+        });
+        return;
+    }
+    
+    allNotes.forEach(note => {
+        const noteId = note.getAttribute('data-note-id');
+        const noteData = notesData[noteId];
+        
+        const found = noteData.title.toLowerCase().includes(searchText) || 
+                     noteData.text.toLowerCase().includes(searchText) ||
+                     noteData.tag.toLowerCase().includes(searchText);
+        
+        note.style.display = found ? 'flex' : 'none';
+    });
 }

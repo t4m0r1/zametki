@@ -25,7 +25,7 @@ body {
     text-align: center;
 }
 .munu_button{
-    background: #9ACD32;
+    background: #5f723a;
     color: white;
     border: none;
     padding: 10px;
@@ -33,6 +33,11 @@ body {
     width:100%;
     font-size: 15px;
 }
+
+.munu_button:hover {
+    background: #445524;
+}
+
 .tegs{
     color:#858585;
 }
@@ -61,22 +66,13 @@ body {
     margin: 0;
     border: none;
     border-radius: 10px;
-    background:#9ACD32 ;
+    background:#5f723a ;
 }
 
-.zadachi_item_top{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
+.btn:hover{
+    background: #435322;
 }
-.zadachi_item_down{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #666;
-    font-size: 14px;
-}
+
 .scroll {
     max-height: calc(100vh - 200px);
     overflow-y: auto;
@@ -88,6 +84,7 @@ body {
     scrollbar-color: #c1c1c1 #f0f0f0;
 }
 
+
 .zadachi_item {
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -95,6 +92,85 @@ body {
     margin-bottom: 15px;
     background-color: white;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.zadachi_item_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.note-title-text {
+    font-weight: bold;
+    font-size: 16px;
+    flex: 1;
+    word-wrap: break-word;
+}
+
+.note-tag {
+    background: #98af6b;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.note-preview {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 2px 0;
+}
+
+.zadachi_item_down {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #666;
+    font-size: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.editor-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.note-title {
+    font-size: 24px;
+    font-weight: bold;
+    border: none;
+    border-bottom: 2px solid #eee;
+    padding: 15px 0;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.note-text {
+    flex: 1;
+    border: none;
+    resize: none;
+    outline: none;
+    font-size: 18px;
+    line-height: 1.6;
+    font-family: inherit;
+    min-height: 400px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.note-text:focus {
+    border-color: #98af6b;
 }
 
 /* Стили для редактора заметки */
@@ -120,7 +196,7 @@ body {
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    background: #9ACD32;
+    background: #98af6b;
     color: white;
 }
 
@@ -133,34 +209,11 @@ body {
 }
 
 .save-button:hover {
-    background: #0056b3;
+    background: #687e3e;
 }
 
-.editor-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
 
-.note-title {
-    font-size: 24px;
-    font-weight: bold;
-    border: none;
-    border-bottom: 2px solid #eee;
-    padding: 10px 0;
-    margin-bottom: 20px;
-    outline: none;
-}
 
-.note-text {
-    flex: 1;
-    border: none;
-    resize: none;
-    outline: none;
-    font-size: 16px;
-    line-height: 1.5;
-    font-family: inherit;
-}
 
 /* Анимация перехода */
 .scroll, .note-editor {
@@ -168,7 +221,7 @@ body {
 }
 
 .delete-button {
-    background: #dc3545;
+    background: #a05058;
     color: white;
     border: none;
     padding: 8px 16px;
@@ -178,5 +231,54 @@ body {
 }
 
 .delete-button:hover {
-    background: #c82333;
+    background: #682229;
+}
+
+
+
+
+
+/* Стили для тегов в меню */
+.tegs_li {
+    cursor: pointer;
+    padding: 10px 15px;
+    margin: 5px 0;
+    border-radius: 8px;
+    transition: all 0.3s;
+    background: #f8f9fa;
+}
+
+.tegs_li:hover {
+    background: #e9ecef;
+}
+
+.tegs_li.active {
+    background: #98af6b;
+    color: white;
+    font-weight: bold;
+}
+
+/* Стили для выбора тега в редакторе */
+.tag-selector {
+    margin: 15px 0;
+}
+
+.tag-selector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.tag-selector select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.tag-selector select:focus {
+    border-color: #98af6b;
+    outline: none;
 }
