@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="./script.js" defer></script>
+    <title>Document</title>
+</head>
+<body>
+    <div class="wrapper"> 
+        <div class="menu">
+            <h1 class="menu_title"> Мои заметки </h1> 
+            <button class="munu_button" onclick="createNewNote()"> 
+                Новая заметка 
+            </button>
+            <h2 class="tegs"> Теги </h2>
+            <div class="tegs_li"> Все </div>
+            <div class="tegs_li"> Идеи</div>
+            <div class="tegs_li"> Личное </div>
+            <div class="tegs_li"> Работа </div>
+            <div class="tegs_li"> Список покупок </div>
+        </div>
+        <div class="content">
+            <div class="search">
+                <input type="text" class="forma_input" placeholder="Поиск">
+                <button class="btn">
+                    <img src="icons8-поиск-30.png">
+                </button>
+            </div>
+            <div class="scroll">
+                <!-- для списка заметок -->
+                <div class="scroll" id="notesListContainer">
+                    <div class="zadachi" id="notesContainer">
+                        <!-- Заметки -->
+                        </div>
+                    </div>
+            </div>
+                
+                <!-- для открытой заметки -->
+                    <div class="note-editor" id="noteEditor" style="display: none;">
+                        <div class="editor-header">
+                            <button class="back-button" onclick="closeNote()">← Назад</button>
+                            <div>
+                                <button class="delete-button" onclick="deleteCurrentNote()">Удалить</button>
+                                <button class="save-button" onclick="saveNote()">Сохранить</button>
+                            </div>
+                        </div>
+                        <div class="editor-content">
+                            <input type="text" class="note-title" id="noteTitle" placeholder="Заголовок">
+                            <textarea class="note-text" id="noteText" placeholder="Текст заметки..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
